@@ -13,10 +13,24 @@
   },
   "scripts": {
     "build": "tsc -b",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "clean": "rm -rf dist"
   },
-  "dependencies": {
-    "@pulse-diagram/core": "0.1.0"
+  "bin": {
+    "pulse-diagram": "./bin/pulse-diagram.js"
   },
-  "license": "MIT"
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@pulse-diagram/core": "0.1.0",
+    "express": "^5.2.1",
+    "ws": "^8.20.0",
+    "zod": "^3.25.76"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.6.0",
+    "@types/ws": "^8.18.1"
+  }
 }
