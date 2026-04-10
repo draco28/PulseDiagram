@@ -1,0 +1,37 @@
+{
+  "id": "rca-architecture",
+  "title": "Generic RCA Accelerator",
+  "direction": "TB",
+  "groups": [
+    { "id": "platform", "label": "GENERIC RCA ACCELERATOR PLATFORM", "order": 0, "color": "blue", "style": "solid" },
+    { "id": "presentation", "label": "Presentation Layer", "parent": "platform", "order": 0, "color": "green", "style": "dashed", "direction": "LR" },
+    { "id": "agentic", "label": "Agentic Reasoning Engine", "parent": "platform", "order": 1, "color": "red", "style": "dashed", "direction": "LR" },
+    { "id": "knowledge", "label": "Knowledge Graph Layer", "parent": "platform", "order": 2, "color": "purple", "style": "dashed", "direction": "LR" },
+    { "id": "integration", "label": "Data Integration Layer", "parent": "platform", "order": 3, "color": "orange", "style": "dashed", "direction": "LR" }
+  ],
+  "nodes": [
+    { "id": "incident", "label": "Incident Alert", "shape": "hexagon", "icon": "trigger", "color": "red" },
+    { "id": "domain-config", "label": "Domain Configuration", "shape": "cylinder", "icon": "config", "sublabel": "YAML", "color": "gray" },
+    { "id": "dashboard", "label": "Dashboard", "group": "presentation", "shape": "box", "icon": "dashboard" },
+    { "id": "timeline", "label": "Timeline", "group": "presentation", "shape": "box", "icon": "chart" },
+    { "id": "graph-explorer", "label": "Graph Explorer", "group": "presentation", "shape": "box", "icon": "graph" },
+    { "id": "orchestrator", "label": "Orchestrator", "group": "agentic", "shape": "box", "icon": "cpu" },
+    { "id": "planner", "label": "Planner + Judge", "group": "agentic", "shape": "box", "icon": "brain" },
+    { "id": "workers", "label": "Workers", "group": "agentic", "shape": "box", "icon": "agent", "annotations": ["ChangeWorker", "SignalWorker", "ArtifactWorker", "GraphTraversal"] },
+    { "id": "neo4j", "label": "Graph Store", "group": "knowledge", "shape": "cylinder", "icon": "database" },
+    { "id": "gal", "label": "Graph Access Layer", "group": "knowledge", "shape": "box", "icon": "api" },
+    { "id": "mcp-bridge", "label": "MCP Bridge", "group": "integration", "shape": "box", "icon": "connector" },
+    { "id": "connectors", "label": "Source Connectors", "group": "integration", "shape": "box", "icon": "connector", "annotations": ["Jira", "Datadog", "GitHub", "PagerDuty"] },
+    { "id": "rca-report", "label": "RCA Report", "shape": "box", "icon": "document", "color": "green", "sublabel": "with citations" }
+  ],
+  "edges": [
+    { "from": { "type": "node", "id": "incident" }, "to": { "type": "node", "id": "orchestrator" }, "label": "triggers", "style": "solid", "arrowHead": "arrow", "color": "red" },
+    { "from": { "type": "node", "id": "domain-config" }, "to": { "type": "group", "id": "platform" }, "label": "parameterizes", "style": "dashed", "arrowHead": "arrow", "color": "gray" },
+    { "from": { "type": "node", "id": "orchestrator" }, "to": { "type": "node", "id": "planner" }, "style": "solid", "arrowHead": "arrow" },
+    { "from": { "type": "node", "id": "planner" }, "to": { "type": "node", "id": "workers" }, "label": "dispatches", "style": "solid", "arrowHead": "arrow" },
+    { "from": { "type": "node", "id": "workers" }, "to": { "type": "node", "id": "gal" }, "label": "query/write", "style": "solid", "arrowHead": "arrow" },
+    { "from": { "type": "node", "id": "gal" }, "to": { "type": "node", "id": "neo4j" }, "style": "solid", "arrowHead": "arrow" },
+    { "from": { "type": "node", "id": "connectors" }, "to": { "type": "node", "id": "mcp-bridge" }, "label": "MCP", "style": "solid", "arrowHead": "arrow" },
+    { "from": { "type": "group", "id": "presentation" }, "to": { "type": "node", "id": "rca-report" }, "label": "generates", "style": "solid", "arrowHead": "arrow", "color": "green" }
+  ]
+}

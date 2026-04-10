@@ -1,0 +1,40 @@
+{
+  "id": "pulsehive-manifold",
+  "title": "PulseHive — Living Embedding Manifold",
+  "description": "Agentic framework where knowledge exists as dynamic field geometry",
+  "direction": "TB",
+  "groups": [
+    { "id": "agents", "label": "AGENT LAYER", "order": 0, "color": "cyan", "style": "solid", "direction": "LR" },
+    { "id": "lenses", "label": "LENS LAYER", "order": 1, "color": "purple", "style": "dashed", "direction": "LR" },
+    { "id": "field", "label": "FIELD DYNAMICS ENGINE", "order": 2, "color": "red", "style": "solid", "direction": "LR" },
+    { "id": "pulsedb", "label": "PulseDB (Storage Substrate)", "order": 3, "color": "blue", "style": "solid", "direction": "LR" }
+  ],
+  "nodes": [
+    { "id": "research-agent", "label": "Research Agent", "group": "agents", "shape": "box", "icon": "agent", "color": "cyan" },
+    { "id": "code-agent", "label": "Code Agent", "group": "agents", "shape": "box", "icon": "agent", "color": "cyan" },
+    { "id": "planning-agent", "label": "Planning Agent", "group": "agents", "shape": "box", "icon": "agent", "color": "cyan" },
+    { "id": "research-lens", "label": "Research Lens", "group": "lenses", "shape": "hexagon", "icon": "filter", "color": "purple", "sublabel": "warps toward academic/technical" },
+    { "id": "code-lens", "label": "Code Lens", "group": "lenses", "shape": "hexagon", "icon": "filter", "color": "purple", "sublabel": "warps toward implementation" },
+    { "id": "planning-lens", "label": "Planning Lens", "group": "lenses", "shape": "hexagon", "icon": "filter", "color": "purple", "sublabel": "warps toward structure/dependencies" },
+    { "id": "attractors", "label": "Attractors", "group": "field", "shape": "circle", "icon": "graph", "color": "red", "annotations": ["Dynamic energy levels", "Decay over time", "Reinforcement on access", "Propagation to neighbors"] },
+    { "id": "field-ops", "label": "Field Operations", "group": "field", "shape": "box", "icon": "cpu", "color": "orange", "annotations": ["Attractor creation", "Energy propagation", "Decay scheduling", "Merge/split"] },
+    { "id": "topology", "label": "Manifold Topology", "group": "field", "shape": "diamond", "icon": "graph", "color": "yellow", "sublabel": "curvature defined by attractor density" },
+    { "id": "embeddings", "label": "Embedding Store", "group": "pulsedb", "shape": "cylinder", "icon": "database", "color": "blue" },
+    { "id": "indexes", "label": "HNSW Index", "group": "pulsedb", "shape": "cylinder", "icon": "search", "color": "blue" },
+    { "id": "metadata", "label": "Metadata Store", "group": "pulsedb", "shape": "cylinder", "icon": "table", "color": "blue" },
+    { "id": "llm-provider", "label": "LLM Provider", "shape": "circle", "icon": "brain", "color": "gray", "sublabel": "Claude / GPT / pluggable" }
+  ],
+  "edges": [
+    { "from": { "type": "node", "id": "research-agent" }, "to": { "type": "node", "id": "research-lens" }, "label": "perceives through", "style": "solid", "arrowHead": "arrow", "color": "blue" },
+    { "from": { "type": "node", "id": "code-agent" }, "to": { "type": "node", "id": "code-lens" }, "label": "perceives through", "style": "solid", "arrowHead": "arrow", "color": "blue" },
+    { "from": { "type": "node", "id": "planning-agent" }, "to": { "type": "node", "id": "planning-lens" }, "label": "perceives through", "style": "solid", "arrowHead": "arrow", "color": "blue" },
+    { "from": { "type": "node", "id": "research-lens" }, "to": { "type": "group", "id": "field" }, "label": "warps field geometry", "style": "dashed", "arrowHead": "arrow" },
+    { "from": { "type": "node", "id": "code-lens" }, "to": { "type": "group", "id": "field" }, "label": "warps field geometry", "style": "dashed", "arrowHead": "arrow" },
+    { "from": { "type": "node", "id": "planning-lens" }, "to": { "type": "group", "id": "field" }, "label": "warps field geometry", "style": "dashed", "arrowHead": "arrow" },
+    { "from": { "type": "node", "id": "attractors" }, "to": { "type": "node", "id": "topology" }, "label": "defines curvature", "style": "solid", "arrowHead": "arrow", "color": "red" },
+    { "id": "field-ops-lifecycle", "from": { "type": "node", "id": "field-ops" }, "to": { "type": "node", "id": "attractors" }, "label": "manages lifecycle", "style": "solid", "arrowHead": "arrow", "color": "orange" },
+    { "id": "field-ops-decay", "from": { "type": "node", "id": "field-ops" }, "to": { "type": "node", "id": "attractors" }, "label": "decay/reinforce", "style": "dotted", "arrowHead": "circle", "color": "yellow" },
+    { "from": { "type": "group", "id": "field" }, "to": { "type": "group", "id": "pulsedb" }, "label": "read/write embeddings", "style": "solid", "arrowHead": "arrow", "arrowTail": "arrow", "color": "blue" },
+    { "from": { "type": "group", "id": "agents" }, "to": { "type": "node", "id": "llm-provider" }, "label": "reasoning calls", "style": "dashed", "arrowHead": "arrow", "color": "gray" }
+  ]
+}

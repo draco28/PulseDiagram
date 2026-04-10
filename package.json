@@ -1,0 +1,26 @@
+{
+  "name": "pulse-diagram",
+  "version": "0.1.0",
+  "description": "Local-only architecture diagram renderer with MCP integration",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "tsc --build",
+    "lint": "eslint 'packages/*/src/**/*.ts' 'packages/*/tests/**/*.ts'",
+    "clean": "npm run clean --workspaces --if-present && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "~5.5.3",
+    "vitest": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}
