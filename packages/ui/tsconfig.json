@@ -4,7 +4,9 @@
     "outDir": "./dist",
     "rootDir": "./src",
     "tsBuildInfoFile": "./dist/.tsbuildinfo",
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+    "noEmit": true
   },
   "include": ["src/**/*"],
   "exclude": ["tests", "dist", "node_modules"],

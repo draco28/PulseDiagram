@@ -1,0 +1,19 @@
+.path {
+  fill: none;
+  stroke-width: 1.8;
+  pointer-events: stroke;
+}
+
+.labelBackground {
+  fill: var(--canvas-bg);
+  fill-opacity: 0.85;
+}
+
+.labelText {
+  fill: var(--edge-label);
+  font-size: 11px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+  user-select: none;
+}

@@ -10,8 +10,10 @@
  */
 
 import { readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { isAbsolute, join, resolve } from 'node:path';
+import { dirname, isAbsolute, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   DiagramSchemaSchema,
   exportSvg,
@@ -81,9 +83,11 @@ async function startServeCommand(
     dataDir,
   };
 
+  const staticDir = resolveUiStaticDir();
   const http: HttpServerHandle = await startHttpServer({
     context: placeholderContext,
     port: args.port,
+    ...(staticDir !== undefined && { staticDir }),
   });
 
   // Rebind the context to the real bridge now that the HTTP server owns it.
@@ -110,6 +114,27 @@ async function startServeCommand(
     await mcp.server.close();
     await http.close();
   };
+}
+
+/**
+ * Locate the built UI assets. In development, this lives at
+ * `packages/ui/dist` relative to the mcp package; in the published npm
+ * package, the UI will be bundled alongside the mcp output.
+ */
+function resolveUiStaticDir(): string | undefined {
+  const here = dirname(fileURLToPath(import.meta.url));
+  const candidates = [
+    // Monorepo layout: dist/cli/cli.js -> ../../../ui/dist
+    resolve(here, '..', '..', '..', 'ui', 'dist'),
+    // Installed layout: dist/cli/cli.js -> ../ui-dist (future)
+    resolve(here, '..', 'ui-dist'),
+  ];
+  for (const candidate of candidates) {
+    if (existsSync(join(candidate, 'index.html'))) {
+      return candidate;
+    }
+  }
+  return undefined;
 }
 
 // ---------------------------------------------------------------------------
